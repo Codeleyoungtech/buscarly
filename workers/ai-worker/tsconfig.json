@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "types": ["@cloudflare/workers-types"],
+    "baseUrl": ".",
+    "paths": {
+      "@prospectai/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@prospectai/ai-adapters": ["../../packages/ai-adapters/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

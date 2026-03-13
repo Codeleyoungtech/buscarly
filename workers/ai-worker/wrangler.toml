@@ -1,0 +1,25 @@
+name = "prospectai-ai-worker"
+main = "src/index.ts"
+compatibility_date = "2026-03-07"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prospectai"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[queues.consumers]]
+queue = "jobs-ai"
+
+[[queues.producers]]
+queue = "jobs-notifications"
+binding = "NOTIFICATION_QUEUE"
+
+[vars]
+PREMIUM_SCORE_THRESHOLD = "85"
+DEFAULT_USER_ID = "local-user"
+DEFAULT_USER_EMAIL = "local-user@prospectai.local"
+GROQ_MODEL = "llama-3.3-70b-versatile"
+GEMINI_MODEL = "gemini-1.5-pro"
+PROPOSAL_TONE = "conversational"
+PROPOSAL_LENGTH = "150 words"

@@ -1,0 +1,9 @@
+name = "prospectai-analytics-worker"
+main = "src/index.ts"
+compatibility_date = "2026-03-07"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prospectai"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

@@ -1,0 +1,10 @@
+name = "prospectai-notification-worker"
+main = "src/index.ts"
+compatibility_date = "2026-03-07"
+workers_dev = true
+
+[[queues.consumers]]
+queue = "jobs-notifications"
+
+[vars]
+NOTIFICATION_PROVIDER = "log"

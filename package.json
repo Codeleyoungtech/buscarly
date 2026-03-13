@@ -1,0 +1,25 @@
+{
+  "name": "prospectai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.6.2",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "pnpm run dev:all",
+    "dev:all": "concurrently -k -n api,mobile \"pnpm run dev:api\" \"pnpm run dev:mobile\"",
+    "dev:stack": "pnpm run smoke:sprint1",
+    "dev:mobile": "pnpm --filter @prospectai/mobile dev",
+    "dev:api": "pnpm --filter @prospectai/api-gateway dev -- --local --port 8787",
+    "dev:scraper": "pnpm --filter @prospectai/scraper build && pnpm --filter @prospectai/scraper start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "pnpm --filter @prospectai/db db:generate",
+    "db:migrate": "pnpm --filter @prospectai/db db:migrate",
+    "smoke:sprint1": "node scripts/smoke-sprint1.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,23 @@
+name = "prospectai-scanner-worker"
+main = "src/index.ts"
+compatibility_date = "2026-03-07"
+workers_dev = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "JOBS_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[[queues.producers]]
+queue = "jobs-scoring"
+binding = "JOBS_QUEUE"
+
+[vars]
+SCANNER_SOURCE = "mock"
+SCAN_LIMIT = "25"
+DEDUP_TTL_SECONDS = "604800"
+ENABLE_PLAYWRIGHT_FALLBACK = "true"
+SCRAPER_SERVICE_URL = "http://127.0.0.1:8788"
+UPWORK_JOBS_ENDPOINT = ""

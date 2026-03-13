@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ProspectAI - Proposal History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6467f2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101122",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-primary/20">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">history</span>
+<h1 class="text-lg font-bold tracking-tight">Proposal History</h1>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-200 dark:hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<!-- Filter Tabs -->
+<div class="px-4 pb-4">
+<div class="flex gap-2 p-1 bg-slate-200/50 dark:bg-primary/10 rounded-lg w-fit">
+<button class="px-4 py-1.5 text-xs font-semibold rounded-md bg-white dark:bg-primary text-slate-900 dark:text-white shadow-sm">All</button>
+<button class="px-4 py-1.5 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">Active</button>
+<button class="px-4 py-1.5 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">Closed</button>
+</div>
+</div>
+</header>
+<!-- Main Content: List View -->
+<main class="flex-1 overflow-y-auto">
+<div class="divide-y divide-slate-200 dark:divide-primary/10">
+<!-- Row 1 -->
+<div class="group flex items-center justify-between p-4 hover:bg-slate-100 dark:hover:bg-primary/5 transition-colors border-l-4 border-transparent">
+<div class="flex items-start gap-4">
+<div class="mt-1">
+<span class="flex size-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Senior Frontend Engineer</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-blue-500">Sent</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs font-mono">2 hours ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-0.5">Score</div>
+<div class="text-lg font-mono font-medium text-slate-900 dark:text-slate-100">91</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="group flex items-center justify-between p-4 hover:bg-slate-100 dark:hover:bg-primary/5 transition-colors border-l-4 border-emerald-500 bg-emerald-500/5">
+<div class="flex items-start gap-4">
+<div class="mt-1">
+<span class="flex size-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">FinTech App Development</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Won</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs font-mono">1 day ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-0.5">Score</div>
+<div class="text-lg font-mono font-medium text-emerald-500">87</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="group flex items-center justify-between p-4 hover:bg-slate-100 dark:hover:bg-primary/5 transition-colors border-l-4 border-transparent">
+<div class="flex items-start gap-4">
+<div class="mt-1">
+<span class="flex size-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">API Specialist</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-amber-500">Viewed</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs font-mono">3 days ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-0.5">Score</div>
+<div class="text-lg font-mono font-medium text-slate-900 dark:text-slate-100">73</div>
+</div>
+</div>
+<!-- Row 4 (Extra for visual weight) -->
+<div class="group flex items-center justify-between p-4 hover:bg-slate-100 dark:hover:bg-primary/5 transition-colors border-l-4 border-transparent opacity-60">
+<div class="flex items-start gap-4">
+<div class="mt-1">
+<span class="flex size-2.5 rounded-full bg-slate-400"></span>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Backend Architect</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Closed</span>
+<span class="text-slate-400 dark:text-slate-500 text-xs font-mono">1 week ago</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<div class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mb-0.5">Score</div>
+<div class="text-lg font-mono font-medium text-slate-400">64</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-primary/20 pb-safe">
+<div class="flex items-center justify-around h-16">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">description</span>
+<span class="text-[10px] font-bold">Proposals</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-[10px] font-medium">Insights</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

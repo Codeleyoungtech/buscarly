@@ -1,0 +1,21 @@
+name = "prospectai-scoring-worker"
+main = "src/index.ts"
+compatibility_date = "2026-03-07"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prospectai"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[queues.consumers]]
+queue = "jobs-scoring"
+
+[[queues.producers]]
+queue = "jobs-ai"
+binding = "AI_QUEUE"
+
+[vars]
+SCORE_THRESHOLD = "65"
+MIN_BUDGET = "300"
+USER_SKILLS = "ionic,capacitor,react,typescript,node,hono,cloudflare,d1,playwright,firebase"
