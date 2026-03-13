@@ -1,10 +1,11 @@
 import { getSettings, updateSettings } from "./features/settings/settings.service";
-import { listProposals, updateProposalStatus } from "./features/proposals/proposals.service";
+import { listProposals, submitProposal, updateProposalStatus } from "./features/proposals/proposals.service";
 import { getDashboardSummary } from "./features/dashboard/dashboard.service";
 
 export interface Env {
   DB: D1Database;
   DEFAULT_USER_ID?: string;
+  SCRAPER_SERVICE_URL?: string;
 }
 
 const FALLBACK_USER_ID = "local-user";
@@ -90,8 +91,14 @@ export default {
         const proposalId = parts[1];
         const action = parts[2];
         if (action === "send") {
-          await updateProposalStatus(env, userId, proposalId, "sent");
-          return json({ ok: true, proposalId, status: "sent" });
+          try {
+            await submitProposal(env, userId, proposalId);
+            await updateProposalStatus(env, userId, proposalId, "sent");
+            return json({ ok: true, proposalId, status: "sent" });
+          } catch (error) {
+            const message = error instanceof Error ? error.message : "Proposal send failed";
+            return json({ error: message }, 502);
+          }
         }
         if (action === "dismiss") {
           await updateProposalStatus(env, userId, proposalId, "dismissed");

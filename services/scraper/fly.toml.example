@@ -1,0 +1,20 @@
+app = "prospectai-scraper"
+primary_region = "iad"
+
+[build]
+  dockerfile = "services/scraper/Dockerfile"
+
+[http_service]
+  internal_port = 8788
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[env]
+  PORT = "8788"
+  SCRAPER_ENABLED = "true"
+  SCRAPER_PUBLIC_ONLY = "true"
+  CHROMIUM_HEADLESS = "true"
+  CHROMIUM_TIMEOUT_MS = "45000"
+  CHROMIUM_MAX_PAGES_PER_RUN = "3"

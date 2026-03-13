@@ -7,6 +7,7 @@ export interface ChromiumSettings {
 
 export interface ScraperSettings {
   enabled: boolean;
+  publicOnly: boolean;
   source: "upwork";
   chromium: ChromiumSettings;
 }
@@ -31,6 +32,7 @@ function parseNumber(input: string | undefined, fallback: number): number {
 export function getScraperSettings(env: Record<string, string | undefined>): ScraperSettings {
   return {
     enabled: parseBoolean(env.SCRAPER_ENABLED, true),
+    publicOnly: parseBoolean(env.SCRAPER_PUBLIC_ONLY, false),
     source: "upwork",
     chromium: {
       headless: parseBoolean(env.CHROMIUM_HEADLESS, true),

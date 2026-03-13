@@ -15,15 +15,20 @@ function buildMockJobs(limit: number): ScrapedJob[] {
   return jobs.slice(0, Math.max(1, limit));
 }
 
-async function scrapeWithPlaywright(limit: number): Promise<ScrapedJob[]> {
+async function scrapeWithPlaywright(limit: number, options: ScrapeOptions): Promise<ScrapedJob[]> {
   try {
     const dynamicImport = new Function("m", "return import(m)") as (m: string) => Promise<any>;
     const playwright = await dynamicImport("playwright");
     const browser = await playwright.chromium.launch({ headless: true });
-    const page = await browser.newPage();
+    const context = await browser.newContext({ userAgent: options.userAgent });
+    const page = await context.newPage();
+    if (options.timeoutMs) {
+      page.setDefaultTimeout(options.timeoutMs);
+    }
     
     // Reddit r/forhire public scraping
-    await page.goto("https://www.reddit.com/r/forhire/new/", { waitUntil: "domcontentloaded" });
+    await page.goto("https://www.reddit.com/r/forhire/new/?t=day", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(800);
 
     const jobs = await page.evaluate(() => {
       const cards = Array.from(document.querySelectorAll("shreddit-post"));
@@ -32,6 +37,23 @@ async function scrapeWithPlaywright(limit: number): Promise<ScrapedJob[]> {
         .map((card, index) => {
           const title = card.getAttribute("post-title")?.trim() ?? `Reddit Job ${index + 1}`;
           const idStr = card.getAttribute("id") ?? `reddit-pw-${index + 1}`;
+          const text = card.textContent?.toLowerCase() ?? "";
+          const match = text.match(/(\\d+)\\s*(minute|hour|day|week|month|year)s?\\s*ago/);
+          let postedAt = new Date().toISOString();
+          if (match) {
+            const value = Number(match[1]);
+            const unit = match[2];
+            const now = Date.now();
+            const multipliers: Record<string, number> = {
+              minute: 60 * 1000,
+              hour: 60 * 60 * 1000,
+              day: 24 * 60 * 60 * 1000,
+              week: 7 * 24 * 60 * 60 * 1000,
+              month: 30 * 24 * 60 * 60 * 1000,
+              year: 365 * 24 * 60 * 60 * 1000
+            };
+            postedAt = new Date(now - value * (multipliers[unit] ?? 0)).toISOString();
+          }
           
           return {
             id: idStr,
@@ -39,7 +61,7 @@ async function scrapeWithPlaywright(limit: number): Promise<ScrapedJob[]> {
             description: title, // Reddit blocks DOM access to selftext easily, relying on title/preview
             budget: 0, 
             paymentVerified: false,
-            postedAt: new Date().toISOString()
+            postedAt
           };
       });
     });
@@ -54,7 +76,7 @@ async function scrapeWithPlaywright(limit: number): Promise<ScrapedJob[]> {
 
 export async function scrapeRedditJobs(options: ScrapeOptions): Promise<ScrapedJob[]> {
   if (options.mode === "playwright") {
-    return scrapeWithPlaywright(options.limit);
+    return scrapeWithPlaywright(options.limit, options);
   }
 
   return buildMockJobs(options.limit);

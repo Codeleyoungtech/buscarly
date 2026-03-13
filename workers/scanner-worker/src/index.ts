@@ -8,6 +8,7 @@ export interface Env {
   SCANNER_SOURCE?: string;
   SCAN_LIMIT?: string;
   DEDUP_TTL_SECONDS?: string;
+  SCAN_MAX_AGE_MINUTES?: string;
   ENABLE_PLAYWRIGHT_FALLBACK?: string;
   SCRAPER_SERVICE_URL?: string;
   UPWORK_JOBS_ENDPOINT?: string;

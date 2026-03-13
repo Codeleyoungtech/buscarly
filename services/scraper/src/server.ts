@@ -62,7 +62,7 @@ export async function runHttpServer(env: Record<string, string | undefined> = {}
       const limitParam = Number(requestUrl.searchParams.get("limit"));
       const limit = Number.isFinite(limitParam) && limitParam > 0 ? Math.floor(limitParam) : settings.chromium.maxPagesPerRun;
       const mode = settings.enabled ? "playwright" : "mock";
-      const jobs = await scrapeUpworkJobs({ limit, mode });
+      const jobs = await scrapeUpworkJobs({ limit, mode, userAgent: settings.chromium.userAgent, timeoutMs: settings.chromium.timeoutMs });
       res.writeHead(200);
       res.end(JSON.stringify({ jobs, source: mode }));
       return;
@@ -72,7 +72,7 @@ export async function runHttpServer(env: Record<string, string | undefined> = {}
       const limitParam = Number(requestUrl.searchParams.get("limit"));
       const limit = Number.isFinite(limitParam) && limitParam > 0 ? Math.floor(limitParam) : settings.chromium.maxPagesPerRun;
       const mode = settings.enabled ? "playwright" : "mock";
-      const jobs = await scrapeFreelancerJobs({ limit, mode });
+      const jobs = await scrapeFreelancerJobs({ limit, mode, userAgent: settings.chromium.userAgent, timeoutMs: settings.chromium.timeoutMs });
       res.writeHead(200);
       res.end(JSON.stringify({ jobs, source: mode }));
       return;
@@ -82,7 +82,7 @@ export async function runHttpServer(env: Record<string, string | undefined> = {}
       const limitParam = Number(requestUrl.searchParams.get("limit"));
       const limit = Number.isFinite(limitParam) && limitParam > 0 ? Math.floor(limitParam) : settings.chromium.maxPagesPerRun;
       const mode = settings.enabled ? "playwright" : "mock";
-      const jobs = await scrapeLinkedInJobs({ limit, mode });
+      const jobs = await scrapeLinkedInJobs({ limit, mode, userAgent: settings.chromium.userAgent, timeoutMs: settings.chromium.timeoutMs });
       res.writeHead(200);
       res.end(JSON.stringify({ jobs, source: mode }));
       return;
@@ -92,13 +92,18 @@ export async function runHttpServer(env: Record<string, string | undefined> = {}
       const limitParam = Number(requestUrl.searchParams.get("limit"));
       const limit = Number.isFinite(limitParam) && limitParam > 0 ? Math.floor(limitParam) : settings.chromium.maxPagesPerRun;
       const mode = settings.enabled ? "playwright" : "mock";
-      const jobs = await scrapeRedditJobs({ limit, mode });
+      const jobs = await scrapeRedditJobs({ limit, mode, userAgent: settings.chromium.userAgent, timeoutMs: settings.chromium.timeoutMs });
       res.writeHead(200);
       res.end(JSON.stringify({ jobs, source: mode }));
       return;
     }
 
     if (method === "POST" && requestUrl.pathname.startsWith("/submit/")) {
+      if (settings.publicOnly) {
+        res.writeHead(403);
+        res.end(JSON.stringify({ error: "SCRAPER_PUBLIC_ONLY enabled. Submissions are disabled." }));
+        return;
+      }
       const chunks: Buffer[] = [];
       for await (const chunk of req) {
         chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);

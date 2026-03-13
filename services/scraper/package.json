@@ -10,6 +10,9 @@
     "lint": "echo 'No lint configured for @prospectai/scraper'",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
+  "dependencies": {
+    "playwright": "1.58.2"
+  },
   "devDependencies": {
     "@types/node": "^24.3.0"
   }

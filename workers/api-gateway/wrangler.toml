@@ -7,3 +7,6 @@ workers_dev = true
 binding = "DB"
 database_name = "prospectai"
 database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+SCRAPER_SERVICE_URL = "http://127.0.0.1:8788"

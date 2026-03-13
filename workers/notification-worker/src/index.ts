@@ -7,11 +7,11 @@ export interface Env {
 interface NotificationMessage {
   proposalId: string;
   jobId: string;
-  platform: "upwork";
+  platform: string;
   title: string;
   score: number;
-  model: "groq" | "gemini";
-  preview: string;
+  model?: string;
+  preview?: string;
 }
 
 type NotificationProvider = "log" | "telegram" | "both";
@@ -30,10 +30,10 @@ function renderTelegramText(payload: NotificationMessage): string {
     `Job: ${payload.title}`,
     `Platform: ${payload.platform}`,
     `Score: ${payload.score}`,
-    `Model: ${payload.model}`,
+    `Model: ${payload.model ?? "n/a"}`,
     `Proposal ID: ${payload.proposalId}`,
     "",
-    payload.preview
+    payload.preview ?? ""
   ].join("\n");
 }
 

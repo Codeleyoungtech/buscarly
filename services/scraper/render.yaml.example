@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: prospectai-scraper
+    env: docker
+    dockerfilePath: services/scraper/Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8788"
+      - key: SCRAPER_ENABLED
+        value: "true"
+      - key: SCRAPER_PUBLIC_ONLY
+        value: "true"
+      - key: CHROMIUM_HEADLESS
+        value: "true"
+      - key: CHROMIUM_TIMEOUT_MS
+        value: "45000"
+      - key: CHROMIUM_MAX_PAGES_PER_RUN
+        value: "3"

@@ -36,6 +36,8 @@ export interface NotificationQueueMessage {
   platform: string;
   title: string;
   score: number;
+  model: string;
+  preview: string;
   generatedAt: string;
 }
 
@@ -96,6 +98,8 @@ async function handleMessage(message: Message<unknown>, env: Env): Promise<void>
     platform: payload.platform,
     title: payload.title,
     score: payload.score,
+    model: modelUsed,
+    preview: content.slice(0, 320),
     generatedAt: new Date().toISOString()
   };
 

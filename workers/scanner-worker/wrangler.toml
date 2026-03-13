@@ -4,7 +4,7 @@ compatibility_date = "2026-03-07"
 workers_dev = true
 
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["*/10 * * * *"]
 
 [[kv_namespaces]]
 binding = "JOBS_KV"
@@ -18,6 +18,7 @@ binding = "JOBS_QUEUE"
 SCANNER_SOURCE = "mock"
 SCAN_LIMIT = "25"
 DEDUP_TTL_SECONDS = "604800"
+SCAN_MAX_AGE_MINUTES = "10"
 ENABLE_PLAYWRIGHT_FALLBACK = "true"
 SCRAPER_SERVICE_URL = "http://127.0.0.1:8788"
 UPWORK_JOBS_ENDPOINT = ""

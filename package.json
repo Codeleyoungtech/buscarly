@@ -15,7 +15,10 @@
     "typecheck": "turbo run typecheck",
     "db:generate": "pnpm --filter @prospectai/db db:generate",
     "db:migrate": "pnpm --filter @prospectai/db db:migrate",
-    "smoke:sprint1": "node scripts/smoke-sprint1.mjs"
+    "smoke:sprint1": "node scripts/smoke-sprint1.mjs",
+    "smoke:playwright": "node scripts/smoke-playwright.mjs",
+    "prod:check": "node scripts/validate-prod-env.mjs --file prod.env",
+    "prod:deploy": "bash scripts/deploy-prod.sh"
   },
   "devDependencies": {
     "concurrently": "^9.2.0",

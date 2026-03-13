@@ -10,6 +10,8 @@ export interface ScrapedJob {
 export interface ScrapeOptions {
   limit: number;
   mode: "mock" | "playwright";
+  userAgent?: string;
+  timeoutMs?: number;
 }
 
 export interface SubmitOptions {
@@ -49,13 +51,18 @@ function buildMockJobs(limit: number): ScrapedJob[] {
   return jobs.slice(0, Math.max(1, limit));
 }
 
-async function scrapeWithPlaywright(limit: number): Promise<ScrapedJob[]> {
+async function scrapeWithPlaywright(limit: number, options: ScrapeOptions): Promise<ScrapedJob[]> {
   try {
     const dynamicImport = new Function("m", "return import(m)") as (m: string) => Promise<any>;
     const playwright = await dynamicImport("playwright");
     const browser = await playwright.chromium.launch({ headless: true });
-    const page = await browser.newPage();
-    await page.goto("https://www.upwork.com/nx/jobs/search/", { waitUntil: "domcontentloaded" });
+    const context = await browser.newContext({ userAgent: options.userAgent });
+    const page = await context.newPage();
+    if (options.timeoutMs) {
+      page.setDefaultTimeout(options.timeoutMs);
+    }
+    await page.goto("https://www.upwork.com/nx/jobs/search/?sort=recency", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(1000);
 
     const jobs = await page.evaluate(() => {
       const cards = Array.from(document.querySelectorAll("article"));
@@ -83,7 +90,7 @@ async function scrapeWithPlaywright(limit: number): Promise<ScrapedJob[]> {
 
 export async function scrapeUpworkJobs(options: ScrapeOptions): Promise<ScrapedJob[]> {
   if (options.mode === "playwright") {
-    return scrapeWithPlaywright(options.limit);
+    return scrapeWithPlaywright(options.limit, options);
   }
 
   return buildMockJobs(options.limit);

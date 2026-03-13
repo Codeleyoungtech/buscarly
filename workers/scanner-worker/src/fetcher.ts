@@ -5,6 +5,15 @@ import { fetchMockJobs } from "./sources/mock";
 import { fetchUpworkJobs } from "./sources/upwork";
 import { fetchPlaywrightJobs } from "./sources/playwright";
 
+function isRecent(postedAt: string, maxAgeMinutes: number): boolean {
+  const postedMs = Date.parse(postedAt);
+  if (Number.isNaN(postedMs)) {
+    return false;
+  }
+  const ageMs = Date.now() - postedMs;
+  return ageMs <= maxAgeMinutes * 60 * 1000;
+}
+
 export async function fetchJobs(settings: ScannerSettings, env: Env): Promise<{ jobs: PlatformJob[]; fallbackUsed: boolean; platformsHit: string[] }> {
   if (settings.source === "mock") {
     return { jobs: await fetchMockJobs(), fallbackUsed: false, platformsHit: ["mock"] };
@@ -52,5 +61,7 @@ export async function fetchJobs(settings: ScannerSettings, env: Env): Promise<{ 
     }
   }
 
-  return { jobs: allJobs, fallbackUsed, platformsHit };
+  const recentJobs = allJobs.filter((job) => isRecent(job.postedAt, settings.maxJobAgeMinutes));
+
+  return { jobs: recentJobs, fallbackUsed, platformsHit };
 }
